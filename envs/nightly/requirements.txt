@@ -1,0 +1,55 @@
+# AMD ROCm 7.12 Nightly PyTorch Wheels for gfx103x (RX 6800/6900/6600 Series)
+# ===========================================================================
+# Source: https://rocm.nightlies.amd.com/v2-staging/gfx103X-dgpu/
+# Reference: https://github.com/patientx/ComfyUI-Zluda/issues/431
+#
+# These wheels are BUILT SPECIFICALLY for gfx103x GPUs:
+# - gfx1030: RX 6800, RX 6800 XT, RX 6900 XT
+# - gfx1031: RX 6800M (mobile)
+# - gfx1032: RX 6600, RX 6600 XT, RX 6600M
+#
+# These are "semi-official" - built by AMD's therock project but not officially released.
+# They are more likely to work on RX 6000 series than the official wheels.
+#
+# Prerequisites:
+# - Python 3.12 (REQUIRED - no other version supported)
+# - AMD HIP SDK installed
+# - AMD Graphics Driver 26.1.1 or newer recommended
+
+# ============================================
+# ROCm SDK Core Components (gfx103x specific)
+# ============================================
+https://rocm.nightlies.amd.com/v2-staging/gfx103X-dgpu/rocm-7.12.0a20260204.tar.gz
+https://rocm.nightlies.amd.com/v2-staging/gfx103X-dgpu/rocm_sdk_core-7.12.0a20260204-py3-none-win_amd64.whl
+https://rocm.nightlies.amd.com/v2-staging/gfx103X-dgpu/rocm_sdk_devel-7.12.0a20260204-py3-none-win_amd64.whl
+https://rocm.nightlies.amd.com/v2-staging/gfx103X-dgpu/rocm_sdk_libraries_gfx103x_dgpu-7.12.0a20260204-py3-none-win_amd64.whl
+
+# ============================================
+# PyTorch with ROCm Support (gfx103x builds)
+# ============================================
+# Version: PyTorch 2.10.0 + ROCm 7.12 nightly (2026-02-04)
+# These are newer than the official 7.2 release
+
+https://rocm.nightlies.amd.com/v2-staging/gfx103X-dgpu/torch-2.10.0%2Brocm7.12.0a20260204-cp312-cp312-win_amd64.whl
+https://rocm.nightlies.amd.com/v2-staging/gfx103X-dgpu/torchaudio-2.10.0%2Brocm7.12.0a20260204-cp312-cp312-win_amd64.whl
+https://rocm.nightlies.amd.com/v2-staging/gfx103X-dgpu/torchvision-0.25.0%2Brocm7.12.0a20260204-cp312-cp312-win_amd64.whl
+
+# ============================================
+# Triton Support (Optional but Recommended)
+# ============================================
+# Triton enables kernel fusion and optimization for better performance
+triton-windows==3.6.0.post25
+
+# ============================================
+# SageAttention (Optional - for ComfyUI/SD)
+# ============================================
+# Improves attention performance significantly
+# Requires patching for ROCm - see setup script
+# sageattention==1.0.6
+
+# ============================================
+# Additional Dependencies
+# ============================================
+numpy>=1.26.0
+pillow>=10.0.0
+tqdm>=4.66.0

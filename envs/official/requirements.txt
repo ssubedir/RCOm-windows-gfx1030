@@ -1,0 +1,41 @@
+# Official AMD ROCm 7.2 PyTorch Wheels for Windows
+# =================================================
+# Source: https://rocm.docs.amd.com/projects/radeon-ryzen/en/latest/docs/install/installrad/windows/install-pytorch.html
+#
+# IMPORTANT: These wheels are officially built for gfx1100/gfx1101/gfx120x (RDNA3/RDNA4)
+# For RX 6800 (gfx1030/RDNA2), you MUST set HSA_OVERRIDE_GFX_VERSION=10.3.0
+# This is NOT guaranteed to work - if it fails, use the nightly gfx103x wheels instead.
+#
+# Prerequisites:
+# - Python 3.12 (REQUIRED - no other version supported)
+# - AMD HIP SDK installed
+# - AMD Graphics Driver 26.1.1 or newer
+
+# ============================================
+# ROCm SDK Core Components
+# ============================================
+--find-links https://repo.radeon.com/rocm/windows/rocm-rel-7.2/
+
+# ROCm SDK packages
+https://repo.radeon.com/rocm/windows/rocm-rel-7.2/rocm_sdk_core-7.2.0.dev0-py3-none-win_amd64.whl
+https://repo.radeon.com/rocm/windows/rocm-rel-7.2/rocm_sdk_devel-7.2.0.dev0-py3-none-win_amd64.whl
+https://repo.radeon.com/rocm/windows/rocm-rel-7.2/rocm_sdk_libraries_custom-7.2.0.dev0-py3-none-win_amd64.whl
+https://repo.radeon.com/rocm/windows/rocm-rel-7.2/rocm-7.2.0.dev0.tar.gz
+
+# ============================================
+# PyTorch with ROCm Support
+# ============================================
+# Note: These are ROCm-enabled builds, not CUDA builds
+# torch.cuda.is_available() will return True for AMD GPUs
+
+https://repo.radeon.com/rocm/windows/rocm-rel-7.2/torch-2.9.1%2Brocmsdk20260116-cp312-cp312-win_amd64.whl
+https://repo.radeon.com/rocm/windows/rocm-rel-7.2/torchaudio-2.9.1%2Brocmsdk20260116-cp312-cp312-win_amd64.whl
+https://repo.radeon.com/rocm/windows/rocm-rel-7.2/torchvision-0.24.1%2Brocmsdk20260116-cp312-cp312-win_amd64.whl
+
+# ============================================
+# Additional Dependencies
+# ============================================
+# These are pulled from PyPI and are GPU-agnostic
+numpy>=1.26.0
+pillow>=10.0.0
+tqdm>=4.66.0

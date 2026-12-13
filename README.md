@@ -7,7 +7,7 @@ A UV-managed Python project for running PyTorch with AMD ROCm on Windows, specif
 | GPU | Nightly Env | Official Env |
 |-----|-------------|--------------|
 | **RX 6800** | ✅ Working | ❌ Not detected |
-| **RX 6800 XT** | ✅ Should work | ❌ Not detected |
+| **RX 6800 XT** | ✅ Working | ❌ Not detected |
 | **RX 6900 XT** | ✅ Should work | ❌ Not detected |
 | **RX 6600/6600 XT** | ✅ Should work | ❌ Not detected |
 
@@ -99,13 +99,16 @@ This project offers two approaches:
    pip install uv
    # OR
    pipx install uv
+   # OR
+   winget install --id=astral-sh.uv -e
    ```
    - UV automatically downloads and manages Python 3.12
    - No manual Python installation needed!
+   - After installing uv, **close and reopen your terminal**. Otherwise `setup-nightly.bat` stops with "UV is not installed or not in PATH".
 
-2. **AMD HIP SDK**
+2. **AMD HIP SDK** (optional for the nightly environment)
+   - Not needed for the nightly environment: its pip packages ship their own ROCm runtime. Tested on an RX 6800 XT with no HIP SDK installed.
    - Download: https://rocm.docs.amd.com/projects/install-on-windows/en/latest/
-   - You mentioned this is already installed ✅
 
 3. **AMD Graphics Driver**
    - Minimum: Version 26.1.1
@@ -276,6 +279,21 @@ set TRITON_CACHE_DIR=C:\path\to\cache
 ```
 ---
 
+## Troubleshooting
+
+| Problem | Fix |
+|---------|-----|
+| "UV is not installed or not in PATH" right after installing uv | Close the terminal window and open a new one. |
+| `$env:NAME = "x"` fails after `.\activate.bat` | `activate.bat` opens a cmd-style prompt. Use `set NAME=x` there. |
+| The activation banner shows the wrong GPU or Python version | The banner is fixed text. Check the real values with `python -c "import torch; print(torch.cuda.get_device_name(0))"` and `python --version`. |
+| `torch.version.hip` says `7.2.0` in the ROCm 7.12 environment | Cosmetic. The GPU still works. |
+| Two GPUs show up (`Device Count: 2`) | A Ryzen CPU's integrated graphics is the second device (for example gfx1036). Use `set HIP_VISIBLE_DEVICES=0` to keep work on the discrete card. |
+| Warning: `Torch was not compiled with memory efficient attention` | Expected on gfx103x. Attention uses the slower math fallback. |
+| Audio models stall for 3-4 s on every new input length | MIOpen searches for a kernel for each new Conv1d shape. Set `torch.backends.cudnn.enabled = False` before loading the model. |
+| A package install replaced the ROCm PyTorch with a CPU build | Some packages pin their own `torch`. Install them with `--no-deps` after their other dependencies, then check that `torch.__version__` contains `+rocm`. |
+
+---
+
 ## References
 
 ### Official Documentation
@@ -286,6 +304,7 @@ set TRITON_CACHE_DIR=C:\path\to\cache
 
 ### Community Resources
 - [ComfyUI-Zluda gfx103x Guide](https://github.com/patientx/ComfyUI-Zluda/issues/431)
+- [rocm-windows-rdna2](https://github.com/Trooper-code/rocm-windows-rdna2): RX 6800 XT test report, using this environment's ROCm runtime for native apps like llama.cpp, and ROCm vs Vulkan benchmarks
 - [ROCm GitHub](https://github.com/ROCm/ROCm)
 - [r/ROCm on Reddit](https://www.reddit.com/r/ROCm/)
 
